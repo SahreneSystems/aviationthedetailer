@@ -101,14 +101,11 @@ export default function BookingFlow({ preselect }: { preselect: Asset | null }) 
                 loading="lazy"
               />
             ) : (
-              <div className="notice">
-                The booking calendar is not connected yet. Add your Google Calendar embed link to the
-                environment settings (see README).
-              </div>
+              <div className="notice">Online booking is coming soon. Email us this request and we will confirm an assessment date.</div>
             )}
             {config.gcalBookingUrl && (
               <a href={config.gcalBookingUrl} target="_blank" rel="noreferrer" className="small">
-                Calendar not loading? Open it in a new tab
+                Calendar not showing? Open the booking page in a new tab
               </a>
             )}
             {mailto && <a href={mailto} className="small">Or email us this request</a>}
