@@ -69,7 +69,12 @@ p { margin: 0; line-height: 1.55; }
 .panel { background: var(--surface); border: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 18px; }
 .choice { min-height: 56px; text-align: left; padding: 0 20px; background: var(--bg); border: 1px solid #555; color: #fff; font: 600 1.125rem Barlow, sans-serif; cursor: pointer; }
 .choice:hover { border-color: var(--gold); }
-.gcal { width: 100%; height: 640px; border: 0; background: #fff; }
+.gcal-wrap { position: relative; border: 1px solid #4a3f24; background: var(--surface); min-height: 200px; }
+.gcal-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; }
+.gcal { position: relative; width: 100%; height: 680px; border: 0; background: #fff; display: block; }
+/* Google's embed cannot be styled from outside, so invert it to match the dark site.
+   Inverting white at 92% gives #141414, the same as the panel; hue-rotate keeps blues blue. */
+.gcal-dark { filter: invert(0.92) hue-rotate(180deg); }
 .notice { border: 1px dashed #666; padding: 16px; color: var(--muted); line-height: 1.5; }
 
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 32px; padding-bottom: 110px; color: #a8a8a8; border-top: 1px solid var(--line); }
@@ -94,3 +99,5 @@ p { margin: 0; line-height: 1.55; }
   .footer { padding-bottom: 48px; }
   .sticky-bar { display: none; }
 }
+
+.icon-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { config, services } from "../config";
+import { config, services, darkEmbed } from "../config";
 import type { Asset } from "../config";
+import { MailIcon, InstagramIcon } from "./Icons";
 
 const assets: Asset[] = ["Car", "Aircraft", "Boat"];
 
@@ -8,6 +9,7 @@ export default function BookingFlow({ preselect }: { preselect: Asset | null }) 
   const [asset, setAsset] = useState<Asset | null>(null);
   const [service, setService] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   // Remember the last choice so returning clients skip step 1.
   useEffect(() => {
@@ -49,7 +51,18 @@ export default function BookingFlow({ preselect }: { preselect: Asset | null }) 
       <div className="book-intro">
         <h2>Book an assessment</h2>
         <p className="lead">Three taps to request a date. You approve a written quote before we start.</p>
-        {config.email && <p className="muted">Rather write to us? <a href={`mailto:${config.email}`}>{config.email}</a></p>}
+        <div className="row">
+            {config.email && (
+              <a className="icon-link btn btn-line btn-sm" href={`mailto:${config.email}`}>
+                <MailIcon /> Email us
+              </a>
+            )}
+            {config.instagramUrl && (
+              <a className="icon-link btn btn-line btn-sm" href={config.instagramUrl} target="_blank" rel="noreferrer">
+                <InstagramIcon /> Instagram
+              </a>
+            )}
+          </div>
       </div>
 
       <div className="panel" aria-live="polite">
@@ -94,12 +107,16 @@ export default function BookingFlow({ preselect }: { preselect: Asset | null }) 
               )}
             </div>
             {config.gcalEmbedUrl ? (
-              <iframe
-                className="gcal"
-                src={config.gcalEmbedUrl}
-                title="Book an assessment"
-                loading="lazy"
-              />
+              <div className="gcal-wrap">
+                {!loaded && <p className="gcal-loading muted">Loading available dates…</p>}
+                <iframe
+                  className={darkEmbed ? "gcal gcal-dark" : "gcal"}
+                  src={config.gcalEmbedUrl}
+                  title="Book an assessment"
+                  loading="lazy"
+                  onLoad={() => setLoaded(true)}
+                />
+              </div>
             ) : (
               <div className="notice">Online booking is coming soon. Email us this request and we will confirm an assessment date.</div>
             )}

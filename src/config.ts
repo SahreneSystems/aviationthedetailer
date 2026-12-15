@@ -13,6 +13,9 @@ export const config = {
   serviceArea: (env.VITE_SERVICE_AREA as string) || "",
 };
 
+// Set to false if the dark calendar looks wrong; the embed then shows Google's own light styling.
+export const darkEmbed = true;
+
 export type Asset = "Car" | "Aircraft" | "Boat";
 
 export const services: Record<Asset, string[]> = {
