@@ -17,7 +17,7 @@ export default function Hero() {
       </div>
       <img
         className="hero-img"
-        src="/images/car.jpg"
+        src="/images/collage.jpeg"
         alt="Rear of a silver sports car in a dark garage"
         width={800}
         height={1200}
