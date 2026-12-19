@@ -7,7 +7,7 @@ export default function Hero() {
         <p className="eyebrow">Cars · Aircraft · Boats</p>
         <h1>Detailing for what you don't hand to just anyone.</h1>
         <p className="lead">
-          Premium detailing, plus paintless dent removal for cars. We assess first, quote in writing, then book the work.
+          Aviation EX wants every client to feel proud when they see their aircraft, boat or car again. Each one gets the same patience and attention to detail, and the finish should stand out from a distance. The black-and-gold brand is a "gold standard" with no shortcuts. It's a small team with personality that treats clients like connections rather than bookings, and it earns trust one flawless finish at a time.
         </p>
         <div className="row">
           <a href="#book" className="btn btn-gold">Book an assessment</a>
